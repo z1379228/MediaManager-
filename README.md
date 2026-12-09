@@ -11,50 +11,40 @@ Cloudflare、廣告、付費、地區或其他網站限制。
 ## 目前狀態
 
 - 目前來源版本為開發版 39.0（核心相容版本 39.0.96）。
-- 最新公開下載是未簽署的
-  [Testing 1.2.2 prerelease](https://github.com/z1379228/MediaManager-/releases/tag/test-v1.2.2)，
-  對應 Development `39.0.39`。
-- Development `39.0.40`～`39.0.96` 的修改尚未包含在公開 Testing ZIP。
-- Testing `1.2.3` 目前只是本機候選，未上傳或發布。
+- 最新公開下載：[MediaManager 開發版 39.0.123（2026-12-08）](https://github.com/z1379228/MediaManager-/releases/latest)，
+  未簽署的 Windows x64 單檔 EXE，維持 `SAFE_MODE`。
 - 尚未發布已簽署的 Stable 套件；`MediaManager v1.0` 是產品顯示名稱，不代表
   Stable 已發布。
 
-### 最近來源變更
+### 39.0.123 新增與修正
 
-- `39.0.96`：移除第三方 MOD 驗證訊息中的硬編碼 `core 3.0`，並讓 GitHub
-  Quality workflow 統一使用具 60 秒逾時及隔離暫存目錄的專案測試 runner。
-- `39.0.95`：啟動時直接顯示主畫面，不再自動彈出首次 MOD 設定或依賴環境
-  視窗；相關功能仍可由主畫面的按鈕手動開啟。
-- `39.0.94`：強化 H.265 Main10 NVENC／Opus Passthru MKV preset 的輸出契約
-  驗證與失敗清理。
-- `39.0.90`～`39.0.93`：新增影像浮水印、YouTube Music 搜尋路徑與下載後
-  本機轉換 preset。
-- `39.0.13`～`39.0.89`：改善多來源搜尋、分頁、去重、Unicode 比對、相似音樂
-  排序、失敗隔離及第三方 Search v2 MOD 契約。
+- Facebook Cookie 可直接從瀏覽器自動讀取（建議 Firefox；Chrome／Edge 可能因
+  加密限制讀不到），並附「怎麼取得 Cookie？」說明。
+- 按關閉時詢問「完全關閉」或「縮小到系統匣」，也可設定成固定行為。
+- 執行環境視窗可一鍵安裝缺少的 FFmpeg／Deno（透過 winget，需使用者確認）。
+- yt-dlp 可在程式內更新；下載限速、只在夜間下載、頻道訂閱只抓新影片，以及
+  下載時防止電腦睡眠。
+- 修正啟動時閃出小視窗、內建 MOD 被誤判「已封鎖」、外掛管理視窗與事件訂閱
+  累積等問題。
 
 完整技術紀錄請見
 [Development 39.0–40.0 更新紀錄](docs/release-39.0-40.0.md)。
 
 ## 快速下載與啟動
 
-1. 從 [Testing 1.2.2 prerelease](https://github.com/z1379228/MediaManager-/releases/tag/test-v1.2.2)
-   下載
-   [`MediaManager-Testing-1.2.2.zip`](https://github.com/z1379228/MediaManager-/releases/download/test-v1.2.2/MediaManager-Testing-1.2.2.zip)
-   與
-   [`MediaManager-Testing-1.2.2.zip.sha256`](https://github.com/z1379228/MediaManager-/releases/download/test-v1.2.2/MediaManager-Testing-1.2.2.zip.sha256)。
-2. 將兩個檔案放在同一資料夾，使用 PowerShell 核對 SHA-256：
+1. 到 [最新版下載頁](https://github.com/z1379228/MediaManager-/releases/latest)
+   下載 `MediaManager.exe` 與 `SHA256SUMS.txt`，放在同一資料夾。
+2. 使用 PowerShell 核對 SHA-256，兩者相同才執行：
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\MediaManager-Testing-1.2.2.zip
-   Get-Content .\MediaManager-Testing-1.2.2.zip.sha256
+   Get-FileHash -Algorithm SHA256 .\MediaManager.exe
+   Get-Content .\SHA256SUMS.txt
    ```
 
-3. 確認兩者雜湊相同後，將 ZIP 解壓縮至新的空資料夾。
-4. 進入含有 `MediaManager.exe` 的資料夾並雙擊啟動，不需要另外安裝 Python。
+3. 雙擊 `MediaManager.exe` 啟動，不需要另外安裝 Python。
 
-Testing 1.2.2 是未簽署測試版，Windows 可能顯示無法驗證發布者的警告。請只從
-上述 GitHub Release 下載並核對雜湊，不要關閉 Windows 安全功能。建議下載完整
-ZIP，不要單獨下載 EXE；ZIP 不包含任何使用者資料。
+這是未簽署版本，Windows 可能顯示無法驗證發布者的警告。請只從上述 GitHub
+Release 下載並核對雜湊，不要關閉 Windows 安全功能。
 
 一般雙擊啟動會使用 `%APPDATA%\MediaManager`、`%LOCALAPPDATA%\MediaManager`
 與 `Downloads\MediaManager`，不等同於 `--portable` 資料模式。詳見
