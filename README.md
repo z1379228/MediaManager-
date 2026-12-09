@@ -1,103 +1,72 @@
-# MediaManager v1.0
+# MediaManager 1.0
 
-MediaManager 是免費、無廣告、Windows 優先且本機運作的模組化媒體管理工具，
-整合 YouTube、YouTube Music、Bilibili、MEGA、Direct HTTP 與本機媒體庫。
-核心負責下載佇列、媒體整理、安全邊界與可信 UI；網站解析、格式轉換、語音
-轉文字及自動化等功能由可個別停用的內建或第三方 MOD 提供。
+MediaManager 是免費、無廣告、在你自己電腦上運作的 Windows 媒體工具：搜尋與下載
+YouTube、YouTube Music、Bilibili、Facebook、MEGA 與一般網址的影音，整理成本機
+媒體庫，並用 FFmpeg 轉檔。網站功能都做成可個別開關的 MOD，不用的可以關掉。
 
-MediaManager 只處理使用者有權存取的公開內容，不繞過 DRM、登入、Cookie、
-Cloudflare、廣告、付費、地區或其他網站限制。
+MediaManager 只處理你有權存取的內容，不繞過 DRM、付費、地區或網站存取限制。
 
-## 目前狀態
+## 下載
+
+**[到最新版下載頁 →](https://github.com/z1379228/MediaManager-/releases/latest)**
+
+- 目前版本：**MediaManager 1.0.123**（2026-12-08）。
+- 下載 `MediaManager.exe` 一個檔案就能用，不需要安裝 Python。
+- 這是未簽署版本（維持安全模式），Windows 可能跳出警告，處理方式見
+  [安裝說明](INSTALL.md)。
+- 版本號規則：`1.0` 是大版本範圍，沒有重大更新就一直是 `1.0.x`，最後一個數字
+  每次更新加一。
+
+## 三步開始用
+
+1. 從[下載頁](https://github.com/z1379228/MediaManager-/releases/latest)下載
+   `MediaManager.exe`，放進一個新資料夾後雙擊。
+2. 第一次使用：主畫面開「執行環境」，按「一鍵安裝缺少的工具」補齊 FFmpeg 與
+   Deno（或執行 `安裝必備軟體.bat`）。
+3. 貼上網址或搜尋關鍵字，加入下載佇列。
+
+詳細步驟、資料位置、更新與移除方式請看 **[INSTALL.md](INSTALL.md)**。
+
+## 主要功能
+
+**下載**
+- YouTube／YouTube Music 搜尋、批次下載、相似音樂推薦，字幕、縮圖與中繼資料
+  可嵌入檔案。
+- Bilibili、Facebook（Cookie 可從瀏覽器自動讀取）、MEGA、一般 HTTPS 檔案網址。
+- 下載收件匣：貼上多個網址或匯入 TXT／CSV，先檢查再加入；支援拖放。
+- 佇列可暫停、重試、自動重試、去除重複；限速、只在夜間下載、下載時防止睡眠。
+- 頻道訂閱：定期檢查頻道，只抓新影片。
+
+**搜尋與媒體庫**
+- 多來源搜尋，部分來源失敗時保留已找到的結果。
+- PeerTube 公開實例搜尋、Podcast／RSS 本機匯入。
+- 本機媒體庫：背景掃描、搜尋、找重複檔案、MusicBrainz 查歌曲資訊。
+
+**轉檔（格式工廠）**
+- 影片、音訊、影像、字幕的轉檔、切割、合併、壓縮與浮水印。
+- NVIDIA／Intel／AMD 硬體加速、指定檔案大小轉檔、音量標準化、轉檔前試轉預覽。
+
+**其他**
+- 關閉時可選擇完全關閉或縮到系統匣，可設定開機自動啟動。
+- 程式內更新 yt-dlp；一鍵安裝缺少的外部工具。
+- 選用：語音轉文字、Automation 排程、Gopeed 下載器橋接。
+- 按 `Ctrl+I` 打開「功能簡介」查看所有功能說明。
+- 第三方 MOD：需簽章驗證、新安裝預設停用、權限最小化。
+
+## 從原始碼執行（開發者）
 
 - 目前來源版本為開發版 39.0（核心相容版本 39.0.96）。
-- 最新公開下載：[MediaManager 開發版 39.0.123（2026-12-08）](https://github.com/z1379228/MediaManager-/releases/latest)，
-  未簽署的 Windows x64 單檔 EXE，維持 `SAFE_MODE`。
-- 尚未發布已簽署的 Stable 套件；`MediaManager v1.0` 是產品顯示名稱，不代表
-  Stable 已發布。
-
-### 39.0.123 新增與修正
-
-- Facebook Cookie 可直接從瀏覽器自動讀取（建議 Firefox；Chrome／Edge 可能因
-  加密限制讀不到），並附「怎麼取得 Cookie？」說明。
-- 按關閉時詢問「完全關閉」或「縮小到系統匣」，也可設定成固定行為。
-- 執行環境視窗可一鍵安裝缺少的 FFmpeg／Deno（透過 winget，需使用者確認）。
-- yt-dlp 可在程式內更新；下載限速、只在夜間下載、頻道訂閱只抓新影片，以及
-  下載時防止電腦睡眠。
-- 修正啟動時閃出小視窗、內建 MOD 被誤判「已封鎖」、外掛管理視窗與事件訂閱
-  累積等問題。
-
-完整技術紀錄請見
-[Development 39.0–40.0 更新紀錄](docs/release-39.0-40.0.md)。
-
-## 快速下載與啟動
-
-1. 到 [最新版下載頁](https://github.com/z1379228/MediaManager-/releases/latest)
-   下載 `MediaManager.exe` 與 `SHA256SUMS.txt`，放在同一資料夾。
-2. 使用 PowerShell 核對 SHA-256，兩者相同才執行：
-
-   ```powershell
-   Get-FileHash -Algorithm SHA256 .\MediaManager.exe
-   Get-Content .\SHA256SUMS.txt
-   ```
-
-3. 雙擊 `MediaManager.exe` 啟動，不需要另外安裝 Python。
-
-這是未簽署版本，Windows 可能顯示無法驗證發布者的警告。請只從上述 GitHub
-Release 下載並核對雜湊，不要關閉 Windows 安全功能。
-
-一般雙擊啟動會使用 `%APPDATA%\MediaManager`、`%LOCALAPPDATA%\MediaManager`
-與 `Downloads\MediaManager`，不等同於 `--portable` 資料模式。詳見
-[免安裝自包含 ZIP 說明](docs/self-contained-zip.md)。
-
-## 主要能力
-
-- YouTube／YouTube Music 公開搜尋、批次工作與相似音樂候選。
-- Bilibili、MEGA、Direct HTTP 及網站矩陣中明列的獨立工作區。
-- 本機媒體庫、原子寫入下載佇列、歷史、取消、重試與恢復。
-- 格式工廠：使用本機 FFmpeg 處理影片、音訊、影像、字幕、切割、串接、壓縮、
-  固定位置影像浮水印及 H.265 Main10 NVENC／Opus Passthru MKV。
-- Gopeed Bridge／P2P Transfer：只連接使用者自行啟動的 localhost Gopeed API。
-- 選用 Speech to Text 與 Automation；未安裝不影響核心功能。
-- schema v2 第三方 MOD、Ed25519 發布者簽章、最小權限、受控程序及宣告式 UI。
-
-實際可用能力以程式內的 MOD 管理、
-[依賴檢查](docs/dependency-health.md)與
-[網站主機清冊](docs/site-host-inventory.md)為準。外部工具名稱不表示
-MediaManager 會自動安裝、捆綁或承諾其全部功能。
-
-## 從原始碼執行
-
-必要條件：
-
-- Windows 10／11 x64。
-- Python 3.14 以上。
-- Git。
-
-在 PowerShell 執行：
+- 對使用者顯示的版本是 `1.0.N`；上面的 39.0.x 是 MOD 相容性用的內部版本。
 
 ```powershell
 git clone https://github.com/z1379228/MediaManager-.git
 Set-Location .\MediaManager-
 py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -e ".[ui]"
-.\.venv\Scripts\python.exe -B .\main.py --verify-only
+.\.venv\Scripts\python.exe -m pip install -e ".[ui,dev]"
 .\.venv\Scripts\python.exe .\main.py
 ```
 
-開發者若需要測試工具，將安裝命令改為：
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[ui,dev]"
-```
-
-`main.py` 是正式入口；`desktop.py` 僅為舊版相容轉接。`--verify-only` 只驗證
-核心完整性。啟動 UI 後，可點擊主畫面的核心／選用 MOD 工具狀態按鈕開啟
-「執行環境」，再按「重新檢查」確認 yt-dlp、FFmpeg、JavaScript runtime 等
-外部工具。程式只顯示缺少項目，不會未經確認自動安裝。
-
-完整的更新、移除及排錯流程請見 [INSTALL.md](INSTALL.md)。
+更多選項見 [INSTALL.md](INSTALL.md#開發者從原始碼執行)。
 
 ## 安全與資料界線
 
@@ -149,11 +118,10 @@ raw pytest 回退到 Repository 根目錄。
 - [下載工作契約](docs/downloads-v1.md)
 - [第三方 MOD 開發指南](docs/mod-developer-guide.md)
 - [版本與發布政策](docs/version-layout.md)
-- [免安裝自包含 ZIP](docs/self-contained-zip.md)
 
 舊 roadmap、過期候選與逐版重複日誌不保留在目前文件索引；需要稽核時，應由
 Git 歷史及 GitHub Releases 的不可變附件追查。已公開的 EXE、checksum、release
-metadata 與 tag 不得刪除或覆寫。
+metadata 與 tag 不得覆寫。
 
 ## License
 
